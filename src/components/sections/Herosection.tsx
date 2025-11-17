@@ -19,10 +19,7 @@ const HeroSection: React.FC = () => {
                    bg-gradient-to-b from-[#0a0a1a] to-[#1a1240] text-white 
                    dark:from-white dark:to-gray-100 dark:text-gray-900"
     >
-      {/* Container Utama: grid-cols-1 hingga MD, grid-cols-2 di LG */}
-      {/* Perhatikan perubahan dari md:grid-cols-2 menjadi lg:grid-cols-2 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 relative w-full h-screen px-6 md:px-10 lg:px-26 2xl:px-46 py-10 md:py-0 items-center">
-        {/* 1. Spline Overlay (HANYA di Mobile/MD) - Z-10 agar di atas teks mobile/MD */}
         <motion.div
           initial={{ opacity: 0, scale: 1 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -34,12 +31,7 @@ const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* ==================================== */}
-        {/* KOLOM KIRI (Teks Konten - Mobile/MD: Center, LG: Kiri) */}
-        {/* ==================================== */}
         <div className="relative z-20 w-full h-full flex flex-col justify-center items-center lg:items-start pt-10 md:pt-0">
-          {/* Teks Utama: Hi, I'm Kim Geovedi */}
-          {/* Terapkan text-center hingga MD, lg:text-left di LG */}
           <motion.h1
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
@@ -58,8 +50,6 @@ const HeroSection: React.FC = () => {
             & IT Governance Specialist
           </div>
 
-          {/* Teks Deskripsi */}
-          {/* Terapkan text-center hingga MD, lg:text-left di LG */}
           <motion.p
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
@@ -77,7 +67,6 @@ const HeroSection: React.FC = () => {
             for aligning software with business and enterprise quality.
           </motion.p>
 
-          {/* Tombol Download Resume & Spesialisasi */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,26 +89,15 @@ const HeroSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* ==================================== */}
-        {/* KOLOM KANAN (Spline Model - HANYA di LG) */}
-        {/* ==================================== */}
-        {/* Muncul di LG (lg:flex) dan menempati kolom 2. */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.6, ease: "easeOut" }}
-          className="hidden lg:flex w-full h-full relative z-20 justify-center items-center"
-        >
+        <div className="hidden lg:flex w-full h-full relative z-20 justify-center items-center">
           <div className="w-full h-full max-w-lg">
             <Spline scene="https://prod.spline.design/ViTokwLBiTogDQj9/scene.splinecode" />
           </div>
-        </motion.div>
+        </div>
 
-        {/* Menghilangkan Watermark Spline (Di Bawah Semua Konten) */}
         <div className="absolute bottom-0 right-0 w-full h-16 bg-[#19113d] dark:bg-gray-100 z-30 "></div>
       </div>
 
-      {/* Panah Scroll */}
       <motion.div
         className="absolute bottom-10 text-gray-400 dark:text-gray-700 text-3xl z-30 cursor-pointer select-none"
         onClick={handleScroll}
